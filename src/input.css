@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* ============================================================
+   FINCA — Identidade visual (tema dark índigo/violeta)
+   Tema definido no CSS (Tailwind v4 CSS-first)
+   ============================================================ */
+@theme {
+  /* Fundos */
+  --color-finca-bg: #0b0b12;
+  --color-finca-surface: #0d0d16;
+  --color-finca-sidebar: #09090f;
+  --color-finca-card: #12121d;
+  --color-finca-border: rgba(255, 255, 255, 0.07);
+
+  /* Marca */
+  --color-finca-primary: #6366f1;
+  --color-finca-primary-2: #8b5cf6;
+
+  /* Texto */
+  --color-finca-text: #f1f5f9;
+  --color-finca-muted: #6b7280;
+  --color-finca-faint: #3b4058;
+
+  /* Semânticos */
+  --color-finca-up: #22c55e;
+  --color-finca-down: #ef4444;
+
+  /* Tipografia */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ============================================================
+   Componentes reutilizáveis (identidade consistente)
+   ============================================================ */
+@layer components {
+  .finca-logo {
+    @apply flex h-[30px] w-[30px] items-center justify-center rounded-lg
+           text-[15px] font-black text-white;
+    background: linear-gradient(135deg, var(--color-finca-primary), var(--color-finca-primary-2));
+  }
+
+  .finca-card {
+    @apply rounded-2xl border border-finca-border bg-finca-card p-5;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm
+           text-finca-muted transition-colors hover:bg-white/5 hover:text-finca-text;
+  }
+  .nav-item.is-active {
+    @apply bg-white/[0.06] text-finca-text;
+  }
+
+  .stat-chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold;
+  }
+}
+
+/* Scrollbar discreta combinando com o tema */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
